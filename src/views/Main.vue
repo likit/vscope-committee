@@ -44,8 +44,9 @@
 </template>
 
 <script>
-import { auth } from "../firebase"
+import {auth, db} from "../firebase"
 import { signInWithEmailAndPassword } from "firebase/auth"
+import {collection, addDoc } from "firebase/firestore";
 
 export default {
   name: "Main",
@@ -58,8 +59,9 @@ export default {
   methods: {
     login () {
       if (this.email !== null)
-        signInWithEmailAndPassword(auth, this.email, this.password).then(() => {
-          this.$router.push({ name: 'Index' })
+        signInWithEmailAndPassword(auth, this.email, this.password).then(async () => {
+          await addDoc(collection(db, 'logs'), {email: this.email, loggedAt: new Date()})
+          this.$router.push({name: 'Index'})
         }).catch((e)=>{
           console.log(e.toString())
         })
