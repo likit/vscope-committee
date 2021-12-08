@@ -1,0 +1,67 @@
+<template>
+<section class="section">
+  <div class="container">
+    <div class="columns">
+      <div class="column">
+        <img src="../assets/MU_Color.png" width="150">
+      </div>
+    </div>
+    <div class="columns">
+      <div class="column">
+        <h1 class="title has-text-centered has-text-info is-size-3">
+          โครงการประกันคุณภาพห้องปฏิบัติการโดยองค์กรภายนอก
+        </h1>
+        <h1 class="subtitle has-text-centered has-text-info">
+          คณะเทคนิคการแพทย์ มหาวิทยาลัยมหิดล
+        </h1>
+      </div>
+    </div>
+    <div class="columns">
+      <div class="column is-one-third is-offset-4">
+        <b-field label="E-mail">
+          <b-input type="text" v-model="email"></b-input>
+        </b-field>
+        <b-field label="รหัสผ่าน">
+          <b-input type="password" v-model="password"></b-input>
+        </b-field>
+        <div class="buttons is-centered">
+          <b-button type="is-primary" @click="login">Log In</b-button>
+          <b-button type="is-danger is-light" @click="logout">Log Out</b-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</template>
+
+<script>
+import { auth } from "../firebase"
+import { signInWithEmailAndPassword, signOut } from "firebase/auth"
+
+export default {
+  name: "Main",
+  data () {
+    return {
+      email: null,
+      password: null,
+    }
+  },
+  methods: {
+    login () {
+      if (this.email !== null)
+        signInWithEmailAndPassword(auth, this.email, this.password).then(() => {
+          this.$router.push({ name: 'Index' })
+        }).catch((e)=>{
+          console.log(e.toString())
+        })
+    },
+    logout () {
+      signOut(auth)
+    }
+  }
+}
+</script>
+
+<style scoped>
+
+</style>
