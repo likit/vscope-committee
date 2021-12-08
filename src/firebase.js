@@ -1,4 +1,5 @@
 // Import the functions you need from the SDKs you need
+import router from '../src/routes'
 import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 import { initializeApp } from "firebase/app";
@@ -30,6 +31,7 @@ onAuthStateChanged(auth, (user) => {
         console.log(user, 'User has signed in.')
     } else {
         console.log('User has signed out.')
+        router.push({ name: 'Main' })
     }
 });
 

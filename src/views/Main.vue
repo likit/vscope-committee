@@ -3,7 +3,7 @@
   <div class="container">
     <div class="columns">
       <div class="column">
-        <img src="../assets/MU_Color.png" width="150">
+        <img src="../assets/MU_Color.png" width="100">
       </div>
     </div>
     <div class="columns">
@@ -17,7 +17,17 @@
       </div>
     </div>
     <div class="columns">
-      <div class="column is-one-third is-offset-4">
+      <div class="column">
+        <span class="icon is-large">
+          <i class="fas fa-laptop-code has-text-danger fa-3x"></i>
+        </span>
+        <h1 class="title has-text-centered has-text-danger">
+          Digital Specimens Pilot Project
+        </h1>
+      </div>
+    </div>
+    <div class="columns">
+      <div class="column is-one-third is-offset-4 box">
         <b-field label="E-mail">
           <b-input type="text" v-model="email"></b-input>
         </b-field>
@@ -26,7 +36,6 @@
         </b-field>
         <div class="buttons is-centered">
           <b-button type="is-primary" @click="login">Log In</b-button>
-          <b-button type="is-danger is-light" @click="logout">Log Out</b-button>
         </div>
       </div>
     </div>
@@ -36,7 +45,7 @@
 
 <script>
 import { auth } from "../firebase"
-import { signInWithEmailAndPassword, signOut } from "firebase/auth"
+import { signInWithEmailAndPassword } from "firebase/auth"
 
 export default {
   name: "Main",
@@ -55,9 +64,6 @@ export default {
           console.log(e.toString())
         })
     },
-    logout () {
-      signOut(auth)
-    }
   }
 }
 </script>

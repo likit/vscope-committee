@@ -7,14 +7,18 @@
           <p class="panel-heading">
             Specimens
           </p>
-          <a class="panel-block" v-for="sp in specimens" :key="sp.id">
+          <router-link class="panel-block" v-for="sp in specimens" :key="sp.id"
+                       :to="{ name: 'Videos', params: { specimensId: sp.id }}">
             <span class="panel-icon">
               <i class="fas fa-chevron-right"></i>
             </span>
             {{ sp.name }}
-          </a>
+          </router-link>
         </nav>
       </div>
+    </div>
+    <div class="buttons is-centered">
+      <b-button type="is-primary is-light" @click="logout">Log Out</b-button>
     </div>
   </div>
 </section>
@@ -22,7 +26,9 @@
 
 <script>
 import { db } from '../firebase'
-import { collection, getDocs } from 'firebase/firestore'
+import { auth } from '../firebase'
+import { signOut } from 'firebase/auth'
+import { collection, getDocs, orderBy, query } from 'firebase/firestore'
 
 export default {
   name: "Index",
@@ -31,9 +37,15 @@ export default {
       specimens: [],
     }
   },
+  methods: {
+    logout () {
+      signOut(auth)
+    }
+  },
   async mounted() {
     const dbRef = collection(db, 'specimens')
-    const querySnapshot = await getDocs(dbRef)
+    const q = query(dbRef, orderBy('name'))
+    const querySnapshot = await getDocs(q)
     querySnapshot.forEach((d)=>{
       let data = d.data()
       data.id = d.id

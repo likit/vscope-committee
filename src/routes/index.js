@@ -18,9 +18,19 @@ const routes = [
         name: 'Index',
         meta: {
             title: 'Main Page',
+            requiresAuth: true
         },
         component: () => import('../views/Index')
-    }
+    },
+    {
+        path: '/videos/:specimensId',
+        name: 'Videos',
+        meta: {
+            title: 'Video Main Page',
+            requiresAuth: true
+        },
+        component: () => import('../views/Videos')
+    },
 ]
 
 const router = new VueRouter({
@@ -31,7 +41,7 @@ const router = new VueRouter({
 
 router.beforeEach((to, from , next)=>{
     const requiresAuth = to.matched.some(x => x.meta.requiresAuth)
-    if(requiresAuth === true && auth.currentUser.email === null) {
+    if(requiresAuth === true && auth.currentUser === null) {
         next('/')
     } else {
         next()

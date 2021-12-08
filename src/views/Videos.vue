@@ -1,0 +1,62 @@
+<template>
+<section class="section">
+  <div class="container">
+    <h1 class="has-text-centered title">
+      ตัวอย่าง {{ specimensName }}
+    </h1>
+    <div class="columns" v-for="video in videos" :key="video.name">
+      <div class="column">
+        <h1 class="title is-size-4 has-text-centered">
+          {{ video.title }}
+        </h1>
+        <video :src="video.url" controls controlsList="nodownload" width="800"></video>
+      </div>
+    </div>
+    <div class="columns">
+      <div class="column">
+        <div class="buttons is-centered">
+          <b-button @click="$router.push({ name: 'Index' })" class="is-light">Back</b-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</template>
+
+<script>
+import { storage } from "../firebase";
+import { db } from "../firebase"
+import { getDoc, doc } from 'firebase/firestore'
+import { ref, getDownloadURL } from 'firebase/storage'
+
+export default {
+  name: "Videos",
+  data () {
+    return {
+      videos: [],
+      specimensName: null,
+    }
+  },
+  async mounted() {
+    const specimensId = this.$route.params.specimensId
+    const docRef = doc(db, 'specimens', specimensId)
+    const docSnapshot = await getDoc(docRef)
+    if (docSnapshot.exists()) {
+      let specimens = docSnapshot.data()
+      this.specimensName = specimens.name
+      for (const v of specimens.videos) {
+        const videoRef = ref(storage, 'videos/' + v.name)
+        let url = await getDownloadURL(videoRef)
+        this.videos.push({
+          title: v.title,
+          url: url
+        })
+      }
+    }
+  }
+}
+</script>
+
+<style scoped>
+
+</style>
