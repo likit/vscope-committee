@@ -8,21 +8,18 @@
     </div>
     <div class="columns">
       <div class="column">
-        <h1 class="title has-text-centered has-text-info is-size-3">
-          โครงการประกันคุณภาพห้องปฏิบัติการโดยองค์กรภายนอก
-        </h1>
-        <h1 class="subtitle has-text-centered has-text-info">
-          คณะเทคนิคการแพทย์ มหาวิทยาลัยมหิดล
+        <h1 class="title has-text-centered has-text-danger">
+          Pilot Project: Digital Specimens
         </h1>
       </div>
     </div>
     <div class="columns">
       <div class="column">
-        <span class="icon is-large">
-          <i class="fas fa-laptop-code has-text-danger fa-3x"></i>
-        </span>
-        <h1 class="title has-text-centered has-text-danger">
-          Digital Specimens Pilot Project
+        <h1 class="title has-text-centered has-text-info is-size-4">
+          โครงการประกันคุณภาพห้องปฏิบัติการทางปรสิตวิทยาโดยองค์กรภายนอก (EQAP)
+        </h1>
+        <h1 class="subtitle has-text-centered has-text-info">
+          คณะเทคนิคการแพทย์ มหาวิทยาลัยมหิดล
         </h1>
       </div>
     </div>
