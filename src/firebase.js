@@ -4,6 +4,7 @@ import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 import { initializeApp } from "firebase/app";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
+import { ToastProgrammatic as Toast } from 'buefy'
 
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -28,9 +29,17 @@ const auth = getAuth(app)
 
 onAuthStateChanged(auth, (user) => {
     if (user) {
+        Toast.open({
+            message: 'You have logged in.',
+            type: 'is-success',
+        })
         console.log(user, 'User has signed in.')
     } else {
         console.log('User has signed out.')
+        Toast.open({
+            message: 'You have logged out.',
+            type: 'is-warning',
+        })
         router.push({ name: 'Main' })
     }
 });

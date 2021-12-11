@@ -32,7 +32,7 @@
           <b-input type="password" v-model="password"></b-input>
         </b-field>
         <div class="buttons is-centered">
-          <b-button type="is-primary" @click="login">Log In</b-button>
+          <b-button type="is-primary" @click="login" :loading="isLoading">Log In</b-button>
         </div>
       </div>
     </div>
@@ -51,11 +51,13 @@ export default {
     return {
       email: null,
       password: null,
+      isLoading: false,
     }
   },
   methods: {
     login () {
       if (this.email !== null)
+        this.isLoading = true
         signInWithEmailAndPassword(auth, this.email, this.password).then(async () => {
           await addDoc(collection(db, 'logs'), {email: this.email, loggedAt: new Date()})
           this.$router.push({name: 'Index'})

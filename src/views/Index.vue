@@ -20,6 +20,7 @@
     <div class="buttons is-centered">
       <b-button type="is-primary is-light" @click="logout">Log Out</b-button>
     </div>
+    <b-loading :is-full-page="true" v-model="isLoading"></b-loading>
   </div>
 </section>
 </template>
@@ -35,6 +36,11 @@ export default {
   data () {
     return {
       specimens: [],
+    }
+  },
+  computed : {
+    isLoading () {
+      return this.specimens.length === 0
     }
   },
   methods: {
