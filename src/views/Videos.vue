@@ -9,7 +9,7 @@
         <h1 class="title is-size-4 has-text-centered">
           {{ video.title }}
         </h1>
-        <video :src="video.url" controls controlsList="nodownload" width="800"></video>
+        <video :src="video.url" controls controlsList="nodownload" width="800" oncontextmenu="return false;"></video>
       </div>
     </div>
     <div class="columns">
