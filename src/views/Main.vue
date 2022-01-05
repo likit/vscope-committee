@@ -1,4 +1,5 @@
 <template>
+<div>
 <section class="section">
   <div class="container">
     <div class="columns">
@@ -23,6 +24,13 @@
         </h1>
       </div>
     </div>
+    <div class="columns" v-if="isError">
+      <div class="column is-one-third is-offset-4">
+        <span class="notification is-danger is-light">
+          ไม่สามารถลงชื่อเข้าระบบได้ กรุณาตรวจสอบรหัสผ่าน
+        </span>
+      </div>
+    </div>
     <div class="columns">
       <div class="column is-one-third is-offset-4 box">
         <b-field label="E-mail">
@@ -38,6 +46,19 @@
     </div>
   </div>
 </section>
+<section class="section">
+  <footer class="footer">
+    <div class="container">
+        <p>
+          <small>version.1.0.4</small>
+        </p>
+        <p>
+          <small>Last update: 5, Jan 2022.</small>
+        </p>
+    </div>
+  </footer>
+</section>
+</div>
 </template>
 
 <script>
@@ -52,6 +73,7 @@ export default {
       email: null,
       password: null,
       isLoading: false,
+      isError: false,
     }
   },
   methods: {
@@ -60,9 +82,11 @@ export default {
         this.isLoading = true
         signInWithEmailAndPassword(auth, this.email, this.password).then(async () => {
           await addDoc(collection(db, 'logs'), {email: this.email, loggedAt: new Date()})
+          this.isError = false;
           this.$router.push({name: 'Index'})
-        }).catch((e)=>{
-          console.log(e.toString())
+        }).catch(()=>{
+          this.isLoading = false;
+          this.isError = true;
         })
     },
   }
