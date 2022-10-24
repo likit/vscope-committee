@@ -6,13 +6,13 @@ from firebase_admin import auth, credentials, firestore
 import pandas as pd
 import sys
 
-cred = credentials.Certificate('virtual-microscope-beta-9502abb0ae18.json')
+cred = credentials.Certificate('virtual-microscope-beta-firebase-adminsdk-eizj3-1c0ebc0b2b.json')
 firebase_admin.initialize_app(cred)
 db = firestore.client()
 
 
 def generate_password(x, length=8):
-    letters = string.ascii_letters
+    letters = string.ascii_uppercase
     return ''.join(random.choice(letters) for i in range(length))
 
 
