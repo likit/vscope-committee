@@ -17,6 +17,18 @@
         </nav>
       </div>
     </div>
+    <div class="columns">
+      <div class="column has-text-centered">
+        <figure class="image is-128x128 is-inline-block">
+          <img src="../assets/qrcode.jpg">
+        </figure>
+      </div>
+    </div>
+    <div class="columns">
+      <div class="column has-text-centered">
+        กรุณาตอบแบบประเมินคุณภาพตัวอย่างโดยการแสกน QR Code หรือ <a href="https://forms.gle/6EzrE4VuN5trahbC9">คลิกที่นี่</a>
+      </div>
+    </div>
     <div class="buttons is-centered">
       <b-button type="is-primary is-light" @click="logout">Log Out</b-button>
     </div>
