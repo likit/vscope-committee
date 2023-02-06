@@ -9,13 +9,6 @@
     </div>
     <div class="columns">
       <div class="column">
-        <h1 class="title has-text-centered has-text-danger">
-          Pilot Project: Digital Specimens
-        </h1>
-      </div>
-    </div>
-    <div class="columns">
-      <div class="column">
         <h1 class="title has-text-centered has-text-info is-size-4">
           โครงการประกันคุณภาพห้องปฏิบัติการทางปรสิตวิทยาโดยองค์กรภายนอก (EQAP)
         </h1>
