@@ -7,7 +7,7 @@
           <p class="panel-heading">
             Specimens
           </p>
-          <router-link class="panel-block" v-for="sp in specimens" :key="sp.id"
+          <router-link class="panel-block" v-for="sp in specimens" v-bind:key="sp.id"
                        :to="{ name: 'Videos', params: { specimensId: sp.id }}">
             <span class="panel-icon">
               <i class="fas fa-chevron-right"></i>
@@ -15,13 +15,6 @@
             {{ sp.name }}
           </router-link>
         </nav>
-      </div>
-    </div>
-    <div class="columns">
-      <div class="column has-text-centered">
-        <figure class="image is-128x128 is-inline-block">
-          <img src="../assets/qrcode.jpg">
-        </figure>
       </div>
     </div>
     <div class="buttons is-centered">
@@ -39,6 +32,7 @@ import { signOut } from 'firebase/auth'
 import { collection, getDocs, orderBy, query } from 'firebase/firestore'
 
 export default {
+  // eslint-disable-next-line
   name: "Index",
   data () {
     return {

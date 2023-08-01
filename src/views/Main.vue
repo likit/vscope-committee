@@ -60,6 +60,7 @@ import { signInWithEmailAndPassword } from "firebase/auth"
 import {collection, addDoc } from "firebase/firestore";
 
 export default {
+  // eslint-disable-next-line
   name: "Main",
   data () {
     return {

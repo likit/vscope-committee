@@ -4,7 +4,7 @@
     <h1 class="has-text-centered title">
       ตัวอย่าง {{ specimensName }}
     </h1>
-    <div class="columns" v-for="video in videos" :key="video.name">
+    <div v-for="video in videos" v-bind:key="video.name" class="columns">
       <div class="column">
         <h1 class="title is-size-4 has-text-centered">
           {{ video.title }}
@@ -30,6 +30,7 @@ import { getDoc, doc } from 'firebase/firestore'
 import { ref, getDownloadURL } from 'firebase/storage'
 
 export default {
+  // eslint-disable-next-line
   name: "Videos",
   data () {
     return {
