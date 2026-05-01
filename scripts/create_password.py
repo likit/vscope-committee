@@ -34,8 +34,12 @@ def main(excel_file, cert_file):
             user = auth.get_user_by_email(row['email'])
         except firebase_admin.auth.UserNotFoundError:
             errors.append(row['email'])
-            auth.create_user(email=row['email'], password=row['password'])
-            print(f"{row['email']} not found...created")
+            try:
+                auth.create_user(email=row['email'], password=row['password'])
+            except firebase_admin.exceptions.InvalidArgumentError:
+                print(f"{row['email']} is not valid.")
+            else:
+                print(f"{row['email']} not found...created")
         else:
             auth.update_user(user.uid, password=row['password'])
             print(f"{row['email']} updated.")
