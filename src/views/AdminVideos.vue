@@ -46,8 +46,8 @@
               <span class="panel-icon">
                 <i class="fas fa-vial"></i>
               </span>
-              <span>
-                <strong>{{ specimen.name || specimen.id }}</strong>
+              <span class="specimen-label">
+                <strong>{{ specimen.name || 'Untitled specimen' }}</strong>
                 <br />
                 <small class="has-text-grey">
                   {{ specimen.type || 'No type set' }}
@@ -69,7 +69,7 @@
 
 <script>
 import { db } from '../firebase'
-import { collection, getDocs, orderBy, query } from 'firebase/firestore'
+import { collection, getDocs } from 'firebase/firestore'
 
 export default {
   name: 'AdminVideos',
@@ -89,12 +89,15 @@ export default {
       this.loadError = ''
 
       try {
-        const specimensQuery = query(collection(db, 'specimens'), orderBy('name'))
-        const snapshot = await getDocs(specimensQuery)
+        const snapshot = await getDocs(collection(db, 'specimens'))
         this.specimens = snapshot.docs.map((specimenDoc) => ({
           id: specimenDoc.id,
           ...specimenDoc.data(),
-        }))
+        })).sort((a, b) => {
+          const aName = String(a.name || a.id || '').toLowerCase()
+          const bName = String(b.name || b.id || '').toLowerCase()
+          return aName.localeCompare(bName)
+        })
       } catch (error) {
         console.error('Failed to load specimens:', error)
         this.loadError = 'Could not load specimens from Firestore.'
@@ -127,5 +130,9 @@ export default {
 
 .specimen-item {
   cursor: pointer;
+}
+
+.specimen-label {
+  display: inline-block;
 }
 </style>
