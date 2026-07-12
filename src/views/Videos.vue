@@ -45,10 +45,19 @@ export default {
     if (docSnapshot.exists()) {
       let specimens = docSnapshot.data()
       this.specimensName = specimens.name
-      for (const v of specimens.videos) {
+      const videoEntries = Object.entries(specimens.videos || {}).map(([key, video]) => ({
+        name: (video && video.name) || key,
+        title: (video && video.title) || '',
+      }))
+
+      for (const v of videoEntries) {
+        if (!v || !v.name) {
+          continue
+        }
         const videoRef = ref(storage, 'videos/' + v.name)
         let url = await getDownloadURL(videoRef)
         this.videos.push({
+          name: v.name,
           title: v.title,
           url: url
         })

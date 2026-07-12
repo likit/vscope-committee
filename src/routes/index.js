@@ -1,5 +1,5 @@
 import Vue from 'vue'
-import { auth } from '../firebase'
+import { auth, authReady } from '../firebase'
 import VueRouter from 'vue-router'
 
 Vue.use(VueRouter)
@@ -23,6 +23,51 @@ const routes = [
         component: () => import('../views/Index')
     },
     {
+        path: '/admin',
+        name: 'Admin',
+        meta: {
+            title: 'Admin Control',
+            requiresAuth: true
+        },
+        component: () => import('../views/Admin')
+    },
+    {
+        path: '/admin/videos',
+        name: 'AdminVideos',
+        meta: {
+            title: 'Specimen Video Administration',
+            requiresAuth: true
+        },
+        component: () => import('../views/AdminVideos')
+    },
+    {
+        path: '/admin/videos/new',
+        name: 'AdminVideoNew',
+        meta: {
+            title: 'Create New Set',
+            requiresAuth: true
+        },
+        component: () => import('../views/AdminVideoNew')
+    },
+    {
+        path: '/admin/videos/:specimensId/new-video',
+        name: 'AdminVideoForm',
+        meta: {
+            title: 'New Video',
+            requiresAuth: true
+        },
+        component: () => import('../views/AdminVideoForm')
+    },
+    {
+        path: '/admin/videos/:specimensId',
+        name: 'AdminVideoDetail',
+        meta: {
+            title: 'Specimen Videos',
+            requiresAuth: true
+        },
+        component: () => import('../views/AdminVideoDetail')
+    },
+    {
         path: '/videos/:specimensId',
         name: 'Videos',
         meta: {
@@ -40,7 +85,8 @@ const router = new VueRouter({
     routes
 })
 
-router.beforeEach((to, from , next)=>{
+router.beforeEach(async (to, from, next) => {
+    await authReady
     const requiresAuth = to.matched.some(x => x.meta.requiresAuth)
     if(requiresAuth === true && auth.currentUser === null) {
         next('/')
